@@ -33,7 +33,6 @@ export const AnimatedOverlay = (): ReactElement => {
             width: shape.size,
             height: shape.size,
             transform: `rotate(${shape.rotation}deg)`,
-            // @ts-ignore
             '--shape-content': `"${shape.messages.join('\t')}"`
           }}
         />

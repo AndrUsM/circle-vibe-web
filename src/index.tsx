@@ -14,8 +14,7 @@ if (rootDomElement) {
   root.render(
     <React.StrictMode>
       <ThemeProvider theme={DEFAULT_THEME}>
-      <RouterProvider router={ROOT_ROUTE}>
-      </RouterProvider>
+        <RouterProvider router={ROOT_ROUTE} />
       </ThemeProvider>
     </React.StrictMode>,
   );

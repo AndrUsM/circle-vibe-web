@@ -5,6 +5,7 @@ import { AnimatedOverlay } from './shared/components/animated-overlay/animated-o
 
 import './App.css';
 import './shared/styles/index.scss';
+import { PORTAL_ROUTES } from './pages/portal/portal.routes';
 
 const RootLayout = () => {
   return (
@@ -21,6 +22,11 @@ export const ROOT_ROUTE = createBrowserRouter([
     Component: RootLayout,
     children: PUBLIC_ROUTES
   },
+  {
+    path: '/portal',
+    Component: RootLayout,
+    children: PORTAL_ROUTES
+  }
 ]);
 
 export default ROOT_ROUTE;

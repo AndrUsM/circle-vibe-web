@@ -1,29 +1,59 @@
 import { type FC } from 'react';
-import { Avatar } from '@mui/material';
+import { If, Then, Else } from 'react-if';
+import { Avatar, Icon, Tooltip } from '@mui/material';
+import type { Chat } from '@/core/api/models/chat';
+import classNames from 'classnames';
 
-export const Chat: FC = () => {
+interface ChatListItemProps {
+  chat: Chat;
+}
+
+export const ChatListItem: FC<ChatListItemProps> = ({ chat }) => {
+  const fallbackChatName = 'Unknown';
+  const { name, description, blockReason, isActive, isRemoved } =
+    chat?.chatMeta ?? {};
+  const { isGroupChat } = chat?.chatSettings ?? {};
+  const isBlocked =
+    isActive || isRemoved || Boolean((blockReason ?? '')?.length > 0);
+
   return (
-    <div className="flex flex-row gap-1">
-      <Avatar></Avatar>
+    <div
+      className={classNames('flex flex-row gap-2 items-start', {
+        grayscale: isBlocked,
+      })}
+    >
+      <Avatar src={chat?.avatarUrl ?? ''} />
 
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col">
         {/* CHAT NAME */}
-        <h5>Saved messages</h5>
+        <div className="flex flex-row gap-2 items-center">
+          <span>{name ?? fallbackChatName}</span>
 
-        {/* LAST MESSAGE, TODO: move to separate component */}
+          {/* CHAT TYPE INDICATORS */}
+          <If condition={isGroupChat}>
+            <Icon fontSize="small" color="primary">
+              group
+            </Icon>
+          </If>
 
-        {/* TEXT */}
-        <span className="text-sm font-light text-truncate">Lorem ipsum dolor sit amet consectetur adipisicing elit. Omnis, unde.</span>
-
-        {/* ONE FILE */}
-        <div>
-          <span>ICON XS</span>
-          <span>FILE NAME</span>
+          <If condition={blockReason?.length}>
+            <Tooltip title={blockReason} placement="bottom">
+              <Icon
+                fontSize="small"
+                color="primary"
+                aria-label="do_not_disturb_on"
+              >
+                do_not_disturb_on
+              </Icon>
+            </Tooltip>
+          </If>
         </div>
 
-        {/* MULTIPLE FILES */}
-        <span>N files, Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quia, nesciunt.</span>
+        {/* DESCRIPTION */}
+        <If condition={description?.length}>
+          <span className="text-sm font-light line-clamp-3">{description}</span>
+        </If>
       </div>
     </div>
-  )
-}
+  );
+};

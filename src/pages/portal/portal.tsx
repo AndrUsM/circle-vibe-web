@@ -1,8 +1,11 @@
 import { useState, type FC } from 'react';
+
 import { ResizableBox } from 'react-resizable';
+import 'react-resizable/css/styles.css';
+
 import { Chats } from '../../features/chats/components/chats/chats';
 
-export const ErrorPage: FC = () => {
+export const PortalPage: FC = () => {
   const [chatsWidth, setChatsWidth] = useState(240);
   const [panelWidth, setPanelWidth] = useState(240);
 
@@ -16,7 +19,7 @@ export const ErrorPage: FC = () => {
         minConstraints={[180, 100]}
         maxConstraints={[400, 1000]}
         onResize={(_, { size }) => setChatsWidth(size.width)}
-        className="h-full min-h-0 shrink-0 overflow-auto border-r border-gray-200"
+        className="h-full min-h-0 shrink-0"
       >
         <Chats />
       </ResizableBox>
@@ -33,9 +36,9 @@ export const ErrorPage: FC = () => {
         minConstraints={[180, 100]}
         maxConstraints={[400, 1000]}
         onResize={(_, { size }) => setPanelWidth(size.width)}
-        className="h-full min-h-0 shrink-0 overflow-auto border-l border-gray-200"
+        className="h-full min-h-0 shrink-0 overflow-auto"
       >
-        <Chats />
+        <div></div>
       </ResizableBox>
 
       {/* handle size */}

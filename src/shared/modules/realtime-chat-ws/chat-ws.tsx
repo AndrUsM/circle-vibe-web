@@ -1,4 +1,3 @@
-import { WebSocketManager } from '@/core/services/use-chat-socket/web-soket-manager';
 import {
   createContext,
   useContext,
@@ -6,6 +5,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { WebSocketManager } from '@/core/services/use-chat-socket/web-soket-manager';
 
 // TYPES
 interface WebSocketContextType {

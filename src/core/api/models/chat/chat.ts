@@ -4,7 +4,7 @@ import { ChatSettings } from "./chat-settings";
 import { ChatSecurity } from "./chat-security";
 import { LocalDateTime } from "../shared/local-date-time";
 
-export const Chat = z.object({
+export const ChatSchema = z.object({
   id: number(),
   avatarUrl: string().nullable(),
   updatedAt: LocalDateTime,
@@ -12,3 +12,5 @@ export const Chat = z.object({
   chatSettings: ChatSettings,
   chatSecurity: ChatSecurity
 });
+
+export type Chat =  z.infer<typeof ChatSchema>;
